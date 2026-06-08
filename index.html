@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arqonz — UX Case Study · Building India's Connected Construction Ecosystem</title>
+  <meta name="description" content="A senior product design case study on Arqonz: a unified construction ecosystem connecting architects, builders, suppliers, and property owners through goal-driven IA, multi-quotation flows, and AI-assisted discovery." />
+  <meta name="theme-color" content="#003D40" />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typography — Bricolage Grotesque (display) + Ubuntu (body) — matches arqonz.com -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans:    ['Ubuntu', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono:    ['"Ubuntu Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            // Arqonz brand — deep teal → bright cyan-teal
+            brand: {
+              50:  '#E6F7F8',
+              100: '#CCEEEF',
+              200: '#99DDDF',
+              300: '#66CCCF',
+              400: '#0AA7B3',
+              500: '#009EA6',
+              600: '#007E85',
+              700: '#005E64',
+              800: '#003D40',
+              900: '#002428',
+            },
+            // Neutrals tuned to the site's grays
+            ink: {
+              50:  '#F7F7F7',
+              100: '#EFEEEE',
+              200: '#DCDADA',
+              300: '#BFBCBC',
+              400: '#8a8a8a',
+              500: '#565656',
+              600: '#413f3f',
+              700: '#2F2D2D',
+              800: '#262525',
+              900: '#222222',
+            },
+            cream: '#FAFAFA',
+            ivory: '#F4F4F4',
+            // Warm peach (from the site's textarea gradient #FFECE3 → #E4C7B8)
+            peach: {
+              50:  '#FFF6F0',
+              100: '#FFECE3',
+              200: '#FFDDCB',
+              300: '#E4C7B8',
+              400: '#C9A893',
+            },
+            accent: '#009EA6',
+          },
+          boxShadow: {
+            glass:  '0 1px 0 rgba(255,255,255,0.8) inset, 0 24px 60px -28px rgba(0,61,64,0.18)',
+            softer: '0 24px 60px -30px rgba(0,61,64,0.25)',
+            brand:  '0 18px 40px -20px rgba(0,158,166,0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Ubuntu', system-ui, sans-serif;
+      background: #FAFAFA;
+      color: #222222;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .font-display { font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-optical-sizing: auto; }
+    .font-mono    { font-family: 'Ubuntu Mono', ui-monospace, monospace; }
+    .display-tight { letter-spacing: -0.035em; line-height: 0.98; }
+
+    /* Subtle grain */
+    .grain::before {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      mix-blend-mode: multiply; opacity:.5;
+    }
+
+    /* Glass surfaces */
+    .glass {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(14px) saturate(125%);
+      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 24px 60px -28px rgba(0,61,64,0.16);
+    }
+    .glass-strong {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border-bottom: 1px solid rgba(0,61,64,0.06);
+    }
+
+    /* Gradient blobs */
+    .blob { position:absolute; border-radius:9999px; filter: blur(64px); opacity:.6; pointer-events:none; }
+    .blob-brand { background: radial-gradient(circle, #CCEEEF 0%, transparent 70%); }
+    .blob-peach { background: radial-gradient(circle, #FFECE3 0%, transparent 70%); }
+    .blob-teal  { background: radial-gradient(circle, #99DDDF 0%, transparent 70%); }
+
+    /* Hairline */
+    .hairline { height:1px; background: linear-gradient(to right, transparent, rgba(0,61,64,0.18), transparent); }
+
+    /* Brand gradient text (signature) */
+    .gradient-text {
+      background: linear-gradient(120deg, #003D40 0%, #009EA6 55%, #0AA7B3 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .gradient-text-warm {
+      background: linear-gradient(120deg, #003D40 0%, #009EA6 60%, #E4C7B8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Brand gradient fill (used on buttons / CTAs) */
+    .brand-fill {
+      background-image: linear-gradient(to bottom, #003D40 0%, #009EA6 100%);
+    }
+    .brand-fill-hover:hover { background-image: linear-gradient(to bottom, #002428 0%, #007E85 100%); }
+
+    /* Focus */
+    :focus-visible { outline: 2px solid #003D40; outline-offset: 3px; border-radius: 6px; }
+
+    /* Numeric */
+    .num-marker { font-feature-settings: "tnum" 1; }
+    .tabular    { font-variant-numeric: tabular-nums; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-d2 { transition-delay: 80ms; }
+    .reveal-d3 { transition-delay: 160ms; }
+    .reveal-d4 { transition-delay: 240ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+      * { animation:none !important; transition:none !important; }
+    }
+
+    /* Mockup helpers */
+    .dot { width:8px; height:8px; border-radius:9999px; display:inline-block; }
+    .conn  { background: linear-gradient(to right, transparent, #BFBCBC 35%, #BFBCBC 65%, transparent); height:1px; }
+    .vconn { background: linear-gradient(to bottom, transparent, #BFBCBC 35%, #BFBCBC 65%, transparent); width:1px; }
+
+    /* Wireframe blocks */
+    .wf-block { background:#E7E5E1; border-radius:6px; }
+    .wf-line  { background:#D6D2CB; border-radius:4px; height:6px; }
+    .wf-line-sm { background:#D6D2CB; border-radius:4px; height:4px; }
+
+    /* Progress bar */
+    #progress {
+      position:fixed; left:0; top:0; height:2px; width:0%; z-index:60;
+      background: linear-gradient(90deg, #003D40, #009EA6, #0AA7B3);
+      transition: width .12s linear;
+    }
+
+    /* TOC active state */
+    .toc-link.active { color:#003D40; font-weight:500; }
+    .toc-link.active::before { background:#009EA6 !important; transform:scaleX(1) !important; }
+
+    /* Mobile chip rail */
+    .scroll-hide::-webkit-scrollbar { display:none; }
+    .scroll-hide { scrollbar-width:none; }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-brand-800 selection:text-white">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-brand-800 focus:text-white focus:px-3 focus:py-2 focus:rounded-md">
+    Skip to main content
+  </a>
+
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- ====== TOP NAV ====== -->
+  <header class="sticky top-0 z-50 glass-strong">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group" aria-label="Arqonz case study">
+        <span class="relative inline-flex h-8 w-8 items-center justify-center rounded-lg brand-fill text-white font-display font-bold text-[15px]">
+          a
+          <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-brand-500 ring-2 ring-cream"></span>
+        </span>
+        <span class="font-display text-[17px] tracking-tight font-semibold text-ink-900">arqonz<span class="text-brand-500">.case</span></span>
+      </a>
+
+      <nav aria-label="Section navigation" class="hidden lg:flex items-center gap-1 text-[13px] text-ink-500">
+        <a href="#summary"   class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Summary</a>
+        <a href="#research"  class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Research</a>
+        <a href="#personas"  class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Personas</a>
+        <a href="#ia"        class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">IA &amp; Flows</a>
+        <a href="#design"    class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Design</a>
+        <a href="#testing"   class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Testing</a>
+        <a href="#impact"    class="px-3 py-1.5 rounded-full hover:bg-brand-50 hover:text-brand-800 transition">Impact</a>
+      </nav>
+
+      <a href="#impact" class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium brand-fill brand-fill-hover text-white px-4 py-2 rounded-full transition">
+        See impact
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile chip rail -->
+  <div class="lg:hidden border-b border-ink-100 bg-cream/85 backdrop-blur sticky top-[57px] z-40">
+    <div class="overflow-x-auto scroll-hide">
+      <div class="flex gap-2 px-6 py-2.5 whitespace-nowrap text-[12px]">
+        <a href="#summary"     class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Summary</a>
+        <a href="#problem"     class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Problem</a>
+        <a href="#goals"       class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Goals</a>
+        <a href="#research"    class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Research</a>
+        <a href="#personas"    class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Personas</a>
+        <a href="#journey"     class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Journey</a>
+        <a href="#ia"          class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">IA</a>
+        <a href="#design"      class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Design</a>
+        <a href="#testing"     class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Testing</a>
+        <a href="#impact"      class="px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Impact</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="relative">
+
+    <!-- Side TOC -->
+    <aside aria-label="Table of contents" class="hidden xl:block fixed top-1/2 -translate-y-1/2 left-5 z-30">
+      <ol class="space-y-2.5 text-[11px] font-mono text-ink-400 max-h-[70vh] overflow-y-auto pr-2">
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#hero"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>01 · Hero</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#summary"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>02 · Summary</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#problem"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>03 · Problem</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#goals"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>04 · Goals</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#role"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>05 · Role</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#research"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>06 · Research</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#competitive"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>07 · Competitive</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#personas"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>08 · Personas</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#empathy"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>09 · Empathy</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#journey"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>10 · Journey</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#hmw"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>11 · HMW</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#ia"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>12 · IA</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#flows"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>13 · Flows</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#ideation"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>14 · Ideation</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#wireframes"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>15 · Wireframes</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#principles"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>16 · Principles</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#design"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>17 · System</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#hifi"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>18 · Hi-Fi</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#beforeafter"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>19 · B / A</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#prototype"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>20 · Prototype</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#testing"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>21 · Testing</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#impact"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>22 · Impact</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#learnings"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>23 · Learnings</a></li>
+        <li><a class="toc-link relative pl-5 block hover:text-ink-900 transition" href="#future"><span class="absolute left-0 top-1/2 -translate-y-1/2 h-px w-3 bg-ink-300 origin-left scale-x-50 transition-transform"></span>24 · Future</a></li>
+      </ol>
+    </aside>
+
+    <!-- ====== 01 · HERO ====== -->
+    <section id="hero" class="relative overflow-hidden grain">
+      <a id="top" class="absolute -top-1"></a>
+      <div class="blob blob-brand -top-24 -left-24 h-[420px] w-[420px]"></div>
+      <div class="blob blob-teal  top-20 right-0 h-[380px] w-[380px]"></div>
+      <div class="blob blob-peach -bottom-32 left-1/3 h-[360px] w-[360px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-14 sm:pt-20 lg:pt-28 pb-20 lg:pb-28">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-ink-500 font-mono reveal">
+          <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>UX Case Study · 2025</span>
+          <span class="text-ink-300">/</span>
+          <span>Construction · Marketplace · AI</span>
+          <span class="text-ink-300">/</span>
+          <span>4-month engagement</span>
+        </div>
+
+        <h1 class="font-display display-tight font-semibold mt-6 text-[44px] sm:text-[64px] lg:text-[92px] max-w-5xl text-ink-900 reveal">
+          Building India's <span class="font-light italic gradient-text">connected</span><br class="hidden sm:block"/>
+          construction ecosystem.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-ink-600 text-lg sm:text-xl leading-relaxed reveal reveal-d2">
+          <span class="font-medium text-ink-900">Arqonz</span> brings architects, builders, suppliers and property owners into one
+          digital workspace — to discover, procure, negotiate and collaborate without the chaos of WhatsApp threads,
+          paper BOQs and scattered spreadsheets.
+        </p>
+
+        <ul class="mt-10 flex flex-wrap gap-3 reveal reveal-d3" aria-label="Project meta">
+          <li class="glass rounded-2xl px-4 py-3 flex items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Role</span><span class="text-ink-900 font-medium text-sm">UI / UX Designer</span></li>
+          <li class="glass rounded-2xl px-4 py-3 flex items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Timeline</span><span class="text-ink-900 font-medium text-sm">4 Months</span></li>
+          <li class="glass rounded-2xl px-4 py-3 flex items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Platform</span><span class="text-ink-900 font-medium text-sm">Web Application</span></li>
+          <li class="glass rounded-2xl px-4 py-3 flex items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Team</span><span class="text-ink-900 font-medium text-sm">Individual Contribution</span></li>
+        </ul>
+
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 items-end reveal reveal-d4">
+          <div class="md:col-span-2 glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-start gap-5">
+              <div class="font-display text-5xl sm:text-6xl font-semibold text-ink-900 leading-none">7+</div>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-500">User groups served</p>
+                <p class="mt-2 text-ink-700 text-[15px] leading-relaxed">
+                  Architects · Builders · Contractors · Suppliers · Interior Designers · Property Owners · Service Providers — unified into a single ecosystem with intent-driven flows.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a href="#summary" class="group inline-flex md:justify-self-end items-center gap-2 text-ink-700 hover:text-brand-800 text-sm">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+            <span class="h-px w-12 bg-ink-300 group-hover:w-20 group-hover:bg-brand-500 transition-all"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 02 · EXECUTIVE SUMMARY ====== -->
+    <section id="summary" aria-label="Executive summary" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="hairline"></div>
+        <div class="py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <header class="lg:col-span-4 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">02 · Executive Summary</p>
+            <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl text-ink-900">
+              The TL;DR for <span class="italic font-light">busy reviewers.</span>
+            </h2>
+          </header>
+
+          <div class="lg:col-span-8 space-y-6 reveal reveal-d2">
+            <p class="text-ink-700 text-lg leading-relaxed">
+              Arqonz is a digital construction marketplace for India's $400B+ construction industry. The challenge:
+              consolidate fragmented sourcing, hiring, BOQ generation, quotation comparison and project management
+              into a single, intent-driven ecosystem — without overwhelming seven distinct user groups.
+            </p>
+            <p class="text-ink-700 text-lg leading-relaxed">
+              I led end-to-end UX over 4 months — from stakeholder interviews and IA restructuring to design
+              system, hi-fi screens and validated prototypes. The redesigned platform reframes navigation
+              around user goals (Find · Hire · Procure · Manage · Explore), introduces a multi-quotation
+              flow with AI-assisted recommendations (AQIQ), and reduces primary-action depth from 4–5 clicks to 1–2.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100">
+                <p class="font-display text-3xl text-ink-900 font-semibold tabular">45%</p>
+                <p class="text-ink-600 text-xs mt-1">Faster discovery</p>
+              </div>
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-brand-50 to-brand-100 ring-1 ring-ink-100">
+                <p class="font-display text-3xl text-ink-900 font-semibold tabular">38%</p>
+                <p class="text-ink-600 text-xs mt-1">Less friction</p>
+              </div>
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-peach-100 to-brand-50 ring-1 ring-ink-100">
+                <p class="font-display text-3xl text-ink-900 font-semibold tabular">60%</p>
+                <p class="text-ink-600 text-xs mt-1">Feature visibility</p>
+              </div>
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-brand-100 to-peach-200 ring-1 ring-ink-100">
+                <p class="font-display text-3xl text-ink-900 font-semibold tabular">7</p>
+                <p class="text-ink-600 text-xs mt-1">User groups</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hairline"></div>
+      </div>
+    </section>
+
+    <!-- ====== 03 · PROBLEM STATEMENT ====== -->
+    <section id="problem" class="relative overflow-hidden">
+      <div class="blob blob-peach -top-20 right-10 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">03 · Problem Statement</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Construction runs on <span class="italic font-light">fragmented</span> workflows.
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">
+            Product sourcing is spread across dozens of suppliers. Professionals struggle for visibility.
+            Builders manually compare quotations. Communication lives in calls, WhatsApp threads,
+            spreadsheets and inboxes — with no single source of truth.
+          </p>
+        </header>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 relative rounded-[28px] overflow-hidden brand-fill text-white p-8 sm:p-12 shadow-softer reveal">
+            <div class="absolute inset-0 opacity-70 pointer-events-none"
+                 style="background: radial-gradient(120% 80% at 100% 0%, rgba(255,236,227,0.35) 0%, transparent 55%), radial-gradient(80% 60% at 0% 100%, rgba(10,167,179,0.45) 0%, transparent 60%);"></div>
+            <div class="relative">
+              <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">North-star metric</p>
+              <p class="mt-6 font-display font-semibold display-tight text-[88px] sm:text-[128px] lg:text-[168px] leading-[0.85]">
+                <span style="background: linear-gradient(120deg,#FFECE3 0%, #E4C7B8 45%, #CCEEEF 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">−50%</span>
+              </p>
+              <p class="mt-6 max-w-md text-white/85 text-lg leading-relaxed">
+                Reduce sourcing &amp; procurement friction by half — moving users from requirement submission
+                to comparable quotations <em class="italic">significantly faster</em> than phone-and-paper workflows.
+              </p>
+              <div class="mt-10 flex flex-wrap gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/12 ring-1 ring-white/20">Single source of truth</span>
+                <span class="text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/12 ring-1 ring-white/20">Unified procurement</span>
+                <span class="text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/12 ring-1 ring-white/20">AI-assisted decisions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass rounded-[28px] p-8 sm:p-10 reveal reveal-d2">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-500">Pain Points Identified</p>
+            <ul class="mt-6 divide-y divide-ink-200/70" role="list">
+              <li class="py-4 flex items-start gap-4"><span class="font-mono text-xs text-brand-500 mt-1 num-marker">01</span>
+                <div><p class="text-ink-900 font-medium">Complex navigation across services</p><p class="text-ink-500 text-sm mt-0.5">Users lost between disconnected silos.</p></div></li>
+              <li class="py-4 flex items-start gap-4"><span class="font-mono text-xs text-brand-500 mt-1 num-marker">02</span>
+                <div><p class="text-ink-900 font-medium">Information overload</p><p class="text-ink-500 text-sm mt-0.5">Dense catalogs without prioritization.</p></div></li>
+              <li class="py-4 flex items-start gap-4"><span class="font-mono text-xs text-brand-500 mt-1 num-marker">03</span>
+                <div><p class="text-ink-900 font-medium">Low trust in supplier discovery</p><p class="text-ink-500 text-sm mt-0.5">No reliable signal to compare vendors.</p></div></li>
+              <li class="py-4 flex items-start gap-4"><span class="font-mono text-xs text-brand-500 mt-1 num-marker">04</span>
+                <div><p class="text-ink-900 font-medium">Manual quotation comparison</p><p class="text-ink-500 text-sm mt-0.5">Buyers stitch quotes together in spreadsheets.</p></div></li>
+              <li class="py-4 flex items-start gap-4"><span class="font-mono text-xs text-brand-500 mt-1 num-marker">05</span>
+                <div><p class="text-ink-900 font-medium">Fragmented communication</p><p class="text-ink-500 text-sm mt-0.5">Channels aren't project-aware.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 04 · GOALS & SUCCESS METRICS ====== -->
+    <section id="goals" class="relative overflow-hidden">
+      <div class="blob blob-brand top-20 left-1/4 h-[300px] w-[300px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">04 · Goals &amp; Success Metrics</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            What good looks like, <span class="italic font-light">measurably.</span>
+          </h2>
+        </header>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="glass rounded-3xl p-8 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-500">Business goals</p>
+            <ul class="mt-6 space-y-4">
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-500 num-marker font-semibold mt-0.5">B1</span>
+                <div><p class="text-ink-900 font-medium">Unified ecosystem</p><p class="text-ink-600 text-sm">One platform for discovery, procurement, negotiation and management.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-500 num-marker font-semibold mt-0.5">B2</span>
+                <div><p class="text-ink-900 font-medium">Cut procurement friction by 50%</p><p class="text-ink-600 text-sm">Faster requirement → quotation conversion.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-500 num-marker font-semibold mt-0.5">B3</span>
+                <div><p class="text-ink-900 font-medium">Grow supplier monetization</p><p class="text-ink-600 text-sm">Higher qualified-lead volume, premium tiers.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-500 num-marker font-semibold mt-0.5">B4</span>
+                <div><p class="text-ink-900 font-medium">Embed AI (AQIQ) into workflows</p><p class="text-ink-600 text-sm">Recommendations &amp; insight tied to existing user tasks.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="glass rounded-3xl p-8 reveal reveal-d2">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-500">User goals</p>
+            <ul class="mt-6 space-y-4">
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-700 num-marker font-semibold mt-0.5">U1</span>
+                <div><p class="text-ink-900 font-medium">Find products in fewer clicks</p><p class="text-ink-600 text-sm">Goal-driven entry instead of feature menus.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-700 num-marker font-semibold mt-0.5">U2</span>
+                <div><p class="text-ink-900 font-medium">Trust who you're hiring</p><p class="text-ink-600 text-sm">Verified profiles, reviews, project history.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-700 num-marker font-semibold mt-0.5">U3</span>
+                <div><p class="text-ink-900 font-medium">Compare quotes side-by-side</p><p class="text-ink-600 text-sm">Normalized units, GST, lead time, terms.</p></div></li>
+              <li class="flex items-start gap-4">
+                <span class="font-display text-xl text-brand-700 num-marker font-semibold mt-0.5">U4</span>
+                <div><p class="text-ink-900 font-medium">Stay in one workspace</p><p class="text-ink-600 text-sm">Project-aware comms, files, decisions.</p></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-500 reveal">Key success metrics</p>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">North-star</p>
+              <p class="mt-3 font-display text-4xl text-ink-900 font-semibold tabular">−50%</p>
+              <p class="text-ink-600 text-sm mt-1">Procurement friction</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Discovery</p>
+              <p class="mt-3 font-display text-4xl text-ink-900 font-semibold tabular">≤2</p>
+              <p class="text-ink-600 text-sm mt-1">Clicks to primary action</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d3">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Engagement</p>
+              <p class="mt-3 font-display text-4xl text-ink-900 font-semibold tabular">+60%</p>
+              <p class="text-ink-600 text-sm mt-1">Feature visibility</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d4">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Trust</p>
+              <p class="mt-3 font-display text-4xl text-ink-900 font-semibold tabular">≥4.5</p>
+              <p class="text-ink-600 text-sm mt-1">SUS satisfaction score</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 05 · MY ROLE ====== -->
+    <section id="role" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="hairline"></div>
+        <div class="py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <header class="lg:col-span-4 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">05 · My Role &amp; Responsibilities</p>
+            <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl text-ink-900">
+              Solo designer, <span class="italic font-light">end-to-end.</span>
+            </h2>
+            <p class="mt-6 text-ink-600 leading-relaxed">
+              I owned the design process from research through delivery, partnering with product and engineering on scope and feasibility.
+            </p>
+          </header>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Research &amp; Discovery</p>
+              <p class="text-ink-600 text-sm mt-1.5">User interviews, competitive teardown, synthesis, opportunity mapping.</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-peach-100 text-brand-800 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Information Architecture</p>
+              <p class="text-ink-600 text-sm mt-1.5">Sitemap restructuring, taxonomy, navigation logic, intent modeling.</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d3">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Interaction &amp; Visual Design</p>
+              <p class="text-ink-600 text-sm mt-1.5">Wireframes, hi-fi screens, micro-interactions, motion direction.</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d4">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-peach-100 text-brand-800 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Design System</p>
+              <p class="text-ink-600 text-sm mt-1.5">Tokens, components, type scale, documentation hand-off.</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5l16 7-16 7z"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Prototyping &amp; Testing</p>
+              <p class="text-ink-600 text-sm mt-1.5">Clickable prototypes, moderated tests, iteration cycles.</p>
+            </div>
+            <div class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-peach-100 text-brand-800 mb-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>
+              </span>
+              <p class="text-ink-900 font-medium">Cross-functional partnership</p>
+              <p class="text-ink-600 text-sm mt-1.5">Aligning with PMs, engineering, supplier ops, and founders.</p>
+            </div>
+          </div>
+        </div>
+        <div class="hairline"></div>
+      </div>
+    </section>
+
+    <!-- ====== 06 · RESEARCH & DISCOVERY ====== -->
+    <section id="research" class="relative overflow-hidden">
+      <div class="blob blob-teal  top-1/2 -left-24 h-[360px] w-[360px]"></div>
+      <div class="blob blob-peach top-10 right-10 h-[280px] w-[280px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <header class="lg:col-span-4 lg:sticky lg:top-28 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">06 · Research &amp; Discovery</p>
+            <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl text-ink-900">
+              Listening to the<br/><span class="italic font-light gradient-text">people who build.</span>
+            </h2>
+            <p class="mt-6 text-ink-600 leading-relaxed">
+              Interviews with contractors, architects and procurement managers surfaced a consistent story: the bottleneck isn't construction — it's coordination.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-6 text-[13px] text-ink-500">
+              <div><p class="font-display text-3xl text-ink-900 font-semibold tabular">12+</p><p class="font-mono text-[10px] uppercase tracking-widest">Interviews</p></div>
+              <div><p class="font-display text-3xl text-ink-900 font-semibold tabular">5</p><p class="font-mono text-[10px] uppercase tracking-widest">User groups</p></div>
+              <div><p class="font-display text-3xl text-ink-900 font-semibold tabular">3</p><p class="font-mono text-[10px] uppercase tracking-widest">Cities</p></div>
+            </div>
+
+            <div class="mt-10">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Methods</p>
+              <ul class="mt-3 flex flex-wrap gap-2 text-[12px]">
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">In-depth interviews</li>
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">Stakeholder workshops</li>
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">Contextual inquiry</li>
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">Heuristic audit</li>
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">Surveys (n=64)</li>
+                <li class="px-2.5 py-1 rounded-full bg-white ring-1 ring-ink-200">Diary studies</li>
+              </ul>
+            </div>
+          </header>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <figure class="glass rounded-3xl p-8 relative reveal">
+              <svg class="absolute top-6 right-6 text-brand-100" width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M14 14h10v10H18c0 4 2 6 6 6v4c-7 0-10-3-10-10V14zm16 0h10v10H34c0 4 2 6 6 6v4c-7 0-10-3-10-10V14z"/></svg>
+              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-500">Insight #01 · Contractor</p>
+              <blockquote class="mt-4 font-display text-2xl sm:text-[26px] leading-[1.25] text-ink-900 italic font-light">
+                "I spend more time coordinating suppliers than actually managing the project."
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full brand-fill text-white font-display font-semibold text-sm">R</span>
+                <div><p class="text-ink-900 text-sm font-medium">Rohit · Mid-scale Contractor</p><p class="text-ink-500 text-xs">Bengaluru · 14 yrs experience</p></div>
+              </figcaption>
+              <p class="mt-6 text-ink-600 text-[15px] leading-relaxed">Contractors switch between WhatsApp groups, call logs and ad-hoc spreadsheets — losing context with every channel jump.</p>
+            </figure>
+
+            <figure class="glass rounded-3xl p-8 relative md:translate-y-10 reveal reveal-d2">
+              <svg class="absolute top-6 right-6 text-brand-100" width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M14 14h10v10H18c0 4 2 6 6 6v4c-7 0-10-3-10-10V14zm16 0h10v10H34c0 4 2 6 6 6v4c-7 0-10-3-10-10V14z"/></svg>
+              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-500">Insight #02 · Architect</p>
+              <blockquote class="mt-4 font-display text-2xl sm:text-[26px] leading-[1.25] text-ink-900 italic font-light">
+                "Getting comparable quotations from multiple vendors takes days."
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-peach-200 to-peach-300 text-ink-900 font-display font-semibold text-sm">A</span>
+                <div><p class="text-ink-900 text-sm font-medium">Ananya · Architect</p><p class="text-ink-500 text-xs">Mumbai · Residential studio</p></div>
+              </figcaption>
+              <p class="mt-6 text-ink-600 text-[15px] leading-relaxed">Procurement is manual and opaque. Comparing vendors apples-to-apples requires hours of normalization.</p>
+            </figure>
+
+            <div class="md:col-span-2 mt-6 reveal reveal-d3">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Synthesis · Top themes</p>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100">
+                  <div class="flex items-center justify-between"><p class="text-ink-900 font-medium">Coordination tax</p><span class="font-mono text-[10px] text-ink-500">87%</span></div>
+                  <div class="mt-2 h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full brand-fill" style="width:87%"></div></div>
+                  <p class="text-ink-500 text-xs mt-2">Mentioned across all 12 interviews.</p>
+                </div>
+                <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100">
+                  <div class="flex items-center justify-between"><p class="text-ink-900 font-medium">Trust gap</p><span class="font-mono text-[10px] text-ink-500">71%</span></div>
+                  <div class="mt-2 h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500" style="width:71%"></div></div>
+                  <p class="text-ink-500 text-xs mt-2">Verified credentials &amp; reviews missing.</p>
+                </div>
+                <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100">
+                  <div class="flex items-center justify-between"><p class="text-ink-900 font-medium">Format chaos</p><span class="font-mono text-[10px] text-ink-500">64%</span></div>
+                  <div class="mt-2 h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full bg-peach-300" style="width:64%"></div></div>
+                  <p class="text-ink-500 text-xs mt-2">Quotes arrive in 3+ different formats.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 07 · COMPETITIVE ANALYSIS ====== -->
+    <section id="competitive" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">07 · Competitive Analysis</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Where the market <span class="italic font-light">falls short.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">
+            Three categories of competitors — single-vertical marketplaces, contractor-only tools, and generic B2B procurement — each solve a slice of the problem. None close the loop.
+          </p>
+        </header>
+
+        <div class="mt-12 overflow-x-auto reveal reveal-d2">
+          <table class="w-full min-w-[720px] text-left text-sm">
+            <thead>
+              <tr class="text-ink-500 font-mono text-[11px] uppercase tracking-widest">
+                <th class="py-4 pr-4">Capability</th>
+                <th class="py-4 px-3 text-center">Competitor A<br/><span class="text-[10px] text-ink-400 normal-case tracking-normal">Material marketplace</span></th>
+                <th class="py-4 px-3 text-center">Competitor B<br/><span class="text-[10px] text-ink-400 normal-case tracking-normal">Contractor SaaS</span></th>
+                <th class="py-4 px-3 text-center">Competitor C<br/><span class="text-[10px] text-ink-400 normal-case tracking-normal">B2B procurement</span></th>
+                <th class="py-4 px-3 text-center brand-fill text-white rounded-t-2xl">Arqonz</th>
+              </tr>
+            </thead>
+            <tbody class="text-ink-800">
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">Multi-category catalog</td><td class="text-center text-brand-500">✓</td><td class="text-center text-ink-300">—</td><td class="text-center text-brand-500">✓</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">Hire verified professionals</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-400">~</td><td class="text-center text-ink-300">—</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">BOQ / BOM generation</td><td class="text-center text-ink-300">—</td><td class="text-center text-brand-500">✓</td><td class="text-center text-ink-300">—</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">Multi-quotation compare</td><td class="text-center text-ink-400">~</td><td class="text-center text-ink-300">—</td><td class="text-center text-brand-500">✓</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">E-negotiation</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-400">~</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">AI assist embedded in flow</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-300">—</td><td class="text-center bg-brand-50 font-medium text-brand-700">✓</td></tr>
+              <tr class="border-t border-ink-200"><td class="py-3 pr-4">Goal-driven IA</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-300">—</td><td class="text-center text-ink-300">—</td><td class="text-center bg-brand-50 font-medium text-brand-700 rounded-b-2xl">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-6 text-ink-500 text-xs italic reveal">Legend · ✓ Strong · ~ Partial · — Missing.</p>
+
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl p-6 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Gap 01</p>
+            <p class="mt-3 font-display text-xl text-ink-900 font-semibold">No one closes the full loop.</p>
+            <p class="text-ink-600 text-sm mt-2">From sourcing to negotiation to delivery — all silo'd.</p>
+          </div>
+          <div class="rounded-2xl p-6 bg-gradient-to-br from-brand-50 to-brand-100 ring-1 ring-ink-100 reveal reveal-d2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Gap 02</p>
+            <p class="mt-3 font-display text-xl text-ink-900 font-semibold">AI is bolted on, not embedded.</p>
+            <p class="text-ink-600 text-sm mt-2">Chat sidebars without context of the user's task.</p>
+          </div>
+          <div class="rounded-2xl p-6 bg-gradient-to-br from-peach-100 to-brand-50 ring-1 ring-ink-100 reveal reveal-d3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Gap 03</p>
+            <p class="mt-3 font-display text-xl text-ink-900 font-semibold">IA optimized for catalogs, not goals.</p>
+            <p class="text-ink-600 text-sm mt-2">Feature-led menus force users to translate intent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 08 · PERSONAS ====== -->
+    <section id="personas" class="relative overflow-hidden">
+      <div class="blob blob-brand -top-10 right-10 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">08 · User Personas</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            The three users we <span class="italic font-light">designed around.</span>
+          </h2>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <article class="glass rounded-3xl p-7 reveal">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-peach-100 to-peach-300 text-brand-800 font-display text-2xl font-semibold">A</span>
+              <div>
+                <p class="font-display text-xl text-ink-900 font-semibold">Ananya Iyer</p>
+                <p class="text-ink-500 text-sm">Architect · 32 · Mumbai</p>
+              </div>
+            </div>
+            <p class="mt-5 italic text-ink-700 text-[15px] leading-relaxed">"I just want to find materials and people I can trust — quickly."</p>
+            <dl class="mt-6 space-y-4 text-sm">
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Goals</dt>
+                <dd class="mt-1.5 text-ink-800">Specify products quickly, collaborate with suppliers, deliver to client deadlines.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Frustrations</dt>
+                <dd class="mt-1.5 text-ink-800">Outdated catalogs, vendors not responding, sample chase-ups.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Tech savviness</dt>
+                <dd class="mt-2"><div class="h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full brand-fill" style="width:85%"></div></div></dd></div>
+            </dl>
+          </article>
+
+          <article class="glass rounded-3xl p-7 reveal reveal-d2">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-100 to-brand-300 text-brand-800 font-display text-2xl font-semibold">R</span>
+              <div>
+                <p class="font-display text-xl text-ink-900 font-semibold">Rohit Sharma</p>
+                <p class="text-ink-500 text-sm">Mid-scale Contractor · 41 · Bengaluru</p>
+              </div>
+            </div>
+            <p class="mt-5 italic text-ink-700 text-[15px] leading-relaxed">"My day is 60% phone calls and chasing quotes."</p>
+            <dl class="mt-6 space-y-4 text-sm">
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Goals</dt>
+                <dd class="mt-1.5 text-ink-800">Lower procurement cost, hit timelines, retain skilled labour.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Frustrations</dt>
+                <dd class="mt-1.5 text-ink-800">Cross-channel chaos, opaque pricing, broken paperwork.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Tech savviness</dt>
+                <dd class="mt-2"><div class="h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full brand-fill" style="width:55%"></div></div></dd></div>
+            </dl>
+          </article>
+
+          <article class="glass rounded-3xl p-7 reveal reveal-d3">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-50 to-peach-200 text-brand-800 font-display text-2xl font-semibold">M</span>
+              <div>
+                <p class="font-display text-xl text-ink-900 font-semibold">Manisha Rao</p>
+                <p class="text-ink-500 text-sm">Supplier · 38 · Pune</p>
+              </div>
+            </div>
+            <p class="mt-5 italic text-ink-700 text-[15px] leading-relaxed">"I need qualified leads, not cold inquiries."</p>
+            <dl class="mt-6 space-y-4 text-sm">
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Goals</dt>
+                <dd class="mt-1.5 text-ink-800">Grow B2B reach, respond to RFQs faster, secure repeat buyers.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Frustrations</dt>
+                <dd class="mt-1.5 text-ink-800">Unqualified leads, price-only buyers, broken negotiation threads.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Tech savviness</dt>
+                <dd class="mt-2"><div class="h-1.5 bg-ink-100 rounded-full overflow-hidden"><div class="h-full brand-fill" style="width:70%"></div></div></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 09 · EMPATHY MAP ====== -->
+    <section id="empathy" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">09 · Empathy Map</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Inside Rohit's <span class="italic font-light">workday.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">A composite empathy map for the contractor persona — distilled from interviews and shadowing on three active sites.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 reveal reveal-d2">
+          <div class="rounded-3xl p-7 bg-white ring-1 ring-ink-100">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-brand-500">Says</p>
+            <ul class="mt-3 space-y-2 text-ink-800 text-[15px]">
+              <li>"WhatsApp is my CRM."</li>
+              <li>"Why is everyone quoting in different units?"</li>
+              <li>"I can't compare these in my head."</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-white ring-1 ring-ink-100">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-brand-700">Thinks</p>
+            <ul class="mt-3 space-y-2 text-ink-800 text-[15px]">
+              <li>"Am I getting the best deal?"</li>
+              <li>"Can I trust this supplier?"</li>
+              <li>"Will materials arrive on time?"</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-white ring-1 ring-ink-100">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-brand-500">Does</p>
+            <ul class="mt-3 space-y-2 text-ink-800 text-[15px]">
+              <li>Calls 4–6 suppliers per material.</li>
+              <li>Maintains shared Excel sheets.</li>
+              <li>Re-asks the same questions weekly.</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-white ring-1 ring-ink-100">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-brand-700">Feels</p>
+            <ul class="mt-3 space-y-2 text-ink-800 text-[15px]">
+              <li>Overwhelmed by parallel channels.</li>
+              <li>Anxious about hidden costs.</li>
+              <li>Relieved when negotiations settle.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 reveal reveal-d3">
+          <div class="rounded-3xl p-7 brand-fill text-white">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p>
+            <ul class="mt-3 space-y-2 text-[15px] text-white/90">
+              <li>Hours lost to manual normalization.</li>
+              <li>Reputational risk if a supplier fails.</li>
+              <li>Mistakes from outdated price lists.</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-peach-100 to-peach-300/70 ring-1 ring-ink-100">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Gains</p>
+            <ul class="mt-3 space-y-2 text-[15px] text-ink-900">
+              <li>Side-by-side comparison in one place.</li>
+              <li>Verified suppliers with track records.</li>
+              <li>Project-aware quote history &amp; reorders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 10 · USER JOURNEY MAP ====== -->
+    <section id="journey" class="relative overflow-hidden">
+      <div class="blob blob-peach top-1/2 right-1/4 h-[320px] w-[320px]"></div>
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">10 · User Journey Map</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            From requirement to <span class="italic font-light">delivery.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">The contractor's procurement journey across five stages — surfacing where emotion drops, where opportunities concentrate.</p>
+        </header>
+
+        <div class="mt-12 overflow-x-auto reveal reveal-d2">
+          <div class="min-w-[900px]">
+            <div class="grid grid-cols-5 gap-3">
+              <div class="rounded-t-2xl p-4 bg-peach-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Stage 01</p><p class="font-display text-lg text-ink-900 font-semibold mt-1">Identify need</p></div>
+              <div class="rounded-t-2xl p-4 bg-peach-200"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Stage 02</p><p class="font-display text-lg text-ink-900 font-semibold mt-1">Source suppliers</p></div>
+              <div class="rounded-t-2xl p-4 bg-brand-50"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Stage 03</p><p class="font-display text-lg text-ink-900 font-semibold mt-1">Collect quotes</p></div>
+              <div class="rounded-t-2xl p-4 bg-brand-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Stage 04</p><p class="font-display text-lg text-ink-900 font-semibold mt-1">Negotiate &amp; decide</p></div>
+              <div class="rounded-t-2xl p-4 bg-brand-200"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Stage 05</p><p class="font-display text-lg text-ink-900 font-semibold mt-1">Order &amp; track</p></div>
+            </div>
+
+            <div class="relative rounded-b-none bg-white ring-1 ring-ink-100 px-6 pt-5 pb-2">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Emotion</p>
+              <div class="relative h-28 mt-2">
+                <svg viewBox="0 0 500 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+                  <defs>
+                    <linearGradient id="emotionGrad" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%"  stop-color="#E4C7B8"/>
+                      <stop offset="50%" stop-color="#009EA6"/>
+                      <stop offset="100%" stop-color="#003D40"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 35 L100 25 L200 60 L300 80 L400 50 L500 25" fill="none" stroke="url(#emotionGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="50"  cy="30" r="5" fill="#E4C7B8"/>
+                  <circle cx="150" cy="40" r="5" fill="#E4C7B8"/>
+                  <circle cx="250" cy="70" r="5" fill="#009EA6"/>
+                  <circle cx="350" cy="70" r="5" fill="#009EA6"/>
+                  <circle cx="450" cy="35" r="5" fill="#003D40"/>
+                </svg>
+              </div>
+              <div class="grid grid-cols-5 gap-3 text-center text-[11px] font-mono text-ink-500 -mt-1 pb-2">
+                <span>Optimistic</span><span>Hopeful</span><span>Frustrated</span><span>Stressed</span><span>Relieved</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-5 gap-3 mt-3">
+              <div class="rounded-2xl p-4 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Touchpoints</p><ul class="mt-2 text-[12px] text-ink-700 space-y-1.5"><li>Site visit</li><li>Spec notes</li><li>Past records</li></ul></div>
+              <div class="rounded-2xl p-4 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Touchpoints</p><ul class="mt-2 text-[12px] text-ink-700 space-y-1.5"><li>Google search</li><li>Referrals</li><li>WhatsApp groups</li></ul></div>
+              <div class="rounded-2xl p-4 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Touchpoints</p><ul class="mt-2 text-[12px] text-ink-700 space-y-1.5"><li>Phone calls</li><li>Email PDFs</li><li>Excel sheets</li></ul></div>
+              <div class="rounded-2xl p-4 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Touchpoints</p><ul class="mt-2 text-[12px] text-ink-700 space-y-1.5"><li>Phone haggling</li><li>Reverse quotes</li><li>Verbal terms</li></ul></div>
+              <div class="rounded-2xl p-4 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Touchpoints</p><ul class="mt-2 text-[12px] text-ink-700 space-y-1.5"><li>PO email</li><li>Delivery calls</li><li>Site receipt</li></ul></div>
+
+              <div class="rounded-2xl p-4 brand-fill text-white"><p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p><ul class="mt-2 text-[12px] space-y-1.5"><li>Specs drift</li><li>Manual capture</li></ul></div>
+              <div class="rounded-2xl p-4 brand-fill text-white"><p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p><ul class="mt-2 text-[12px] space-y-1.5"><li>Trust unknown</li><li>Unverified info</li></ul></div>
+              <div class="rounded-2xl p-4 brand-fill text-white"><p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p><ul class="mt-2 text-[12px] space-y-1.5"><li>Format mismatch</li><li>Delays of 2–3 days</li></ul></div>
+              <div class="rounded-2xl p-4 brand-fill text-white"><p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p><ul class="mt-2 text-[12px] space-y-1.5"><li>No audit trail</li><li>Hidden fees</li></ul></div>
+              <div class="rounded-2xl p-4 brand-fill text-white"><p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Pains</p><ul class="mt-2 text-[12px] space-y-1.5"><li>Reorder churn</li><li>Tracking blind spots</li></ul></div>
+
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Opportunity</p><p class="mt-2 text-[12px] text-ink-800">Structured requirement form with templates.</p></div>
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Opportunity</p><p class="mt-2 text-[12px] text-ink-800">Verified supplier directory with badges.</p></div>
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Opportunity</p><p class="mt-2 text-[12px] text-ink-800">Normalized multi-quote comparison view.</p></div>
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Opportunity</p><p class="mt-2 text-[12px] text-ink-800">E-negotiation tied to the requirement.</p></div>
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Opportunity</p><p class="mt-2 text-[12px] text-ink-800">In-app PO &amp; delivery tracking with reorders.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 11 · HMW ====== -->
+    <section id="hmw" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">11 · Problem Framing</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            How might we <span class="italic font-light">…</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Six HMW statements framed from research synthesis — each rooted in a real interview moment.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-peach-100 to-peach-200/50 ring-1 ring-ink-100 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 01</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…simplify a 7-user-group platform without watering it down?</p>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-50 to-brand-100/70 ring-1 ring-ink-100 reveal reveal-d2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 02</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…let buyers compare apples-to-apples in minutes?</p>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-peach-200/70 to-brand-50 ring-1 ring-ink-100 reveal reveal-d3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 03</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…surface trust signals at the moment of decision?</p>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-100 to-brand-200/60 ring-1 ring-ink-100 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 04</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…design AI that augments tasks instead of interrupting them?</p>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-peach-100 to-brand-100/70 ring-1 ring-ink-100 reveal reveal-d2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 05</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…replace cross-channel chaos with project-aware threads?</p>
+          </div>
+          <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-50 to-peach-200/60 ring-1 ring-ink-100 reveal reveal-d3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">HMW · 06</p>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold leading-snug">…convert one-time buyers into repeat ecosystem users?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 12 · INFORMATION ARCHITECTURE ====== -->
+    <section id="ia" class="relative overflow-hidden">
+      <div class="blob blob-teal top-10 left-1/3 h-[340px] w-[340px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">12 · Information Architecture</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            An IA built around <span class="italic font-light">intent.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Five top-level surfaces map to user goals — not internal product modules.</p>
+        </header>
+
+        <div class="mt-14 reveal reveal-d2">
+          <div class="rounded-3xl bg-white ring-1 ring-ink-100 p-6 sm:p-10 overflow-x-auto">
+            <div class="min-w-[820px]">
+              <div class="flex justify-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl brand-fill text-white text-sm font-medium">
+                  <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/20 text-[10px] font-mono font-bold">A</span>
+                  arqonz · Home
+                </div>
+              </div>
+              <div class="flex justify-center"><div class="vconn h-10"></div></div>
+              <div class="relative h-px"><div class="absolute left-[10%] right-[10%] top-0 conn"></div></div>
+
+              <div class="grid grid-cols-5 gap-3 mt-0">
+                <div class="flex flex-col items-center"><div class="vconn h-6 -mt-px"></div>
+                  <div class="w-full text-center rounded-xl bg-peach-100 ring-1 ring-ink-100 px-3 py-2.5"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">01</p><p class="font-display text-base text-ink-900 font-semibold mt-0.5">Discover</p></div></div>
+                <div class="flex flex-col items-center"><div class="vconn h-6 -mt-px"></div>
+                  <div class="w-full text-center rounded-xl bg-peach-200 ring-1 ring-ink-100 px-3 py-2.5"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">02</p><p class="font-display text-base text-ink-900 font-semibold mt-0.5">Hire</p></div></div>
+                <div class="flex flex-col items-center"><div class="vconn h-6 -mt-px"></div>
+                  <div class="w-full text-center rounded-xl bg-brand-50 ring-1 ring-ink-100 px-3 py-2.5"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">03</p><p class="font-display text-base text-ink-900 font-semibold mt-0.5">Procure</p></div></div>
+                <div class="flex flex-col items-center"><div class="vconn h-6 -mt-px"></div>
+                  <div class="w-full text-center rounded-xl bg-brand-100 ring-1 ring-ink-100 px-3 py-2.5"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">04</p><p class="font-display text-base text-ink-900 font-semibold mt-0.5">Manage</p></div></div>
+                <div class="flex flex-col items-center"><div class="vconn h-6 -mt-px"></div>
+                  <div class="w-full text-center rounded-xl bg-brand-200 ring-1 ring-ink-100 px-3 py-2.5"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">05</p><p class="font-display text-base text-ink-900 font-semibold mt-0.5">Explore</p></div></div>
+              </div>
+
+              <div class="grid grid-cols-5 gap-3 mt-4 text-[12px]">
+                <ul class="space-y-1.5 text-center text-ink-700">
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Products</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Materials</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Brands</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Catalogs</li>
+                </ul>
+                <ul class="space-y-1.5 text-center text-ink-700">
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Architects</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Contractors</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Engineers</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Designers</li>
+                </ul>
+                <ul class="space-y-1.5 text-center text-ink-700">
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Requirements</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Quotations</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">E-Negotiate</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Orders</li>
+                </ul>
+                <ul class="space-y-1.5 text-center text-ink-700">
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Projects</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">BOQ / BOM</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Workforce</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Documents</li>
+                </ul>
+                <ul class="space-y-1.5 text-center text-ink-700">
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Residential</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Commercial</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Land</li>
+                  <li class="rounded-md bg-white ring-1 ring-ink-100 py-1.5">Listings</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl p-6 brand-fill text-white flex flex-col sm:flex-row items-center justify-between gap-4 reveal reveal-d3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 text-white font-mono text-sm font-bold">AQ</span>
+            <p class="text-sm">AQIQ AI is a <span class="font-medium">cross-cutting layer</span> — present inside Discover, Procure and Manage as contextual assistance.</p>
+          </div>
+          <a href="#design" class="text-[12px] font-mono px-3 py-1.5 rounded-full bg-white/12 ring-1 ring-white/20 hover:bg-white/18">See in design system →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 13 · USER FLOWS ====== -->
+    <section id="flows" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">13 · User Flows</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            From intent to <span class="italic font-light">action.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Two core flows redesigned around fewer decisions and clearer state.</p>
+        </header>
+
+        <div class="mt-12 reveal reveal-d2">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Flow A · Buyer requests quotation</p>
+          <div class="mt-4 rounded-3xl bg-white ring-1 ring-ink-100 p-6 overflow-x-auto">
+            <div class="flex items-stretch gap-3 min-w-[800px]">
+              <div class="flex-1 rounded-xl bg-peach-100 p-4 text-center"><p class="font-mono text-[10px] text-ink-600">START</p><p class="font-medium text-ink-900 mt-1">Goal: Buy material</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 1</p><p class="font-medium text-ink-900 mt-1">Pick category</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 2</p><p class="font-medium text-ink-900 mt-1">Fill requirement</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 3</p><p class="font-medium text-ink-900 mt-1">Receive quotes</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 4</p><p class="font-medium text-ink-900 mt-1">Compare</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-brand-100 ring-1 ring-ink-100 p-4 text-center"><p class="font-mono text-[10px] text-ink-700">DONE</p><p class="font-medium text-ink-900 mt-1">Order / negotiate</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 reveal reveal-d3">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Flow B · Hire a professional</p>
+          <div class="mt-4 rounded-3xl bg-white ring-1 ring-ink-100 p-6 overflow-x-auto">
+            <div class="flex items-stretch gap-3 min-w-[800px]">
+              <div class="flex-1 rounded-xl bg-brand-50 p-4 text-center"><p class="font-mono text-[10px] text-ink-600">START</p><p class="font-medium text-ink-900 mt-1">Goal: Hire</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 1</p><p class="font-medium text-ink-900 mt-1">Choose role</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 2</p><p class="font-medium text-ink-900 mt-1">Filter by city / trust</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 3</p><p class="font-medium text-ink-900 mt-1">Review portfolio</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-white ring-1 ring-ink-200 p-4 text-center"><p class="font-mono text-[10px] text-ink-500">Step 4</p><p class="font-medium text-ink-900 mt-1">Request connect</p></div>
+              <div class="flex items-center text-brand-500">→</div>
+              <div class="flex-1 rounded-xl bg-brand-100 ring-1 ring-ink-100 p-4 text-center"><p class="font-mono text-[10px] text-ink-700">DONE</p><p class="font-medium text-ink-900 mt-1">In-app brief</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 14 · IDEATION ====== -->
+    <section id="ideation" class="relative overflow-hidden">
+      <div class="blob blob-peach top-10 right-1/3 h-[300px] w-[300px]"></div>
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">14 · Ideation</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Diverge first, <span class="italic font-light">then converge.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Three concept directions explored before consolidating into the final approach.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="rounded-3xl p-7 bg-white ring-1 ring-ink-100 reveal">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Concept A</p>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-ink-100 text-ink-500">Explored</span>
+            </div>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold">Marketplace-first</p>
+            <p class="mt-2 text-ink-600 text-sm">Lead with catalog browsing and SKU depth. Familiar pattern but doesn't address the workflow problem.</p>
+            <ul class="mt-5 space-y-2 text-[13px] text-ink-700">
+              <li class="flex gap-2"><span class="text-brand-500">+</span> Conversion-friendly</li>
+              <li class="flex gap-2"><span class="text-peach-400">−</span> Procurement still manual</li>
+              <li class="flex gap-2"><span class="text-peach-400">−</span> Trust signals weak</li>
+            </ul>
+          </article>
+          <article class="rounded-3xl p-7 bg-white ring-1 ring-ink-100 reveal reveal-d2">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Concept B</p>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-ink-100 text-ink-500">Explored</span>
+            </div>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold">Workflow tool</p>
+            <p class="mt-2 text-ink-600 text-sm">Lean into BOQ + project management as the core, marketplace as an add-on.</p>
+            <ul class="mt-5 space-y-2 text-[13px] text-ink-700">
+              <li class="flex gap-2"><span class="text-brand-500">+</span> Deep workflow value</li>
+              <li class="flex gap-2"><span class="text-peach-400">−</span> Steep onboarding</li>
+              <li class="flex gap-2"><span class="text-peach-400">−</span> Slower monetization</li>
+            </ul>
+          </article>
+          <article class="rounded-3xl p-7 bg-gradient-to-br from-peach-100 to-brand-50 ring-1 ring-ink-100 reveal reveal-d3">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Concept C</p>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full brand-fill text-white">Chosen</span>
+            </div>
+            <p class="mt-3 font-display text-2xl text-ink-900 font-semibold">Goal-driven ecosystem</p>
+            <p class="mt-2 text-ink-700 text-sm">A unified ecosystem organized by user intent — discovery, hiring, procurement, management — with AI woven in.</p>
+            <ul class="mt-5 space-y-2 text-[13px] text-ink-800">
+              <li class="flex gap-2"><span class="text-brand-500">+</span> Serves all user groups</li>
+              <li class="flex gap-2"><span class="text-brand-500">+</span> Closes the loop</li>
+              <li class="flex gap-2"><span class="text-brand-500">+</span> Differentiates competitively</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 15 · WIREFRAMES ====== -->
+    <section id="wireframes" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">15 · Low-Fidelity Wireframes</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Layout decisions, <span class="italic font-light">stress-tested.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Quick gray-box wireframes to lock structure before visual decisions.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <div class="rounded-3xl p-5 bg-ivory ring-1 ring-ink-200 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Home · v1</p>
+            <div class="mt-3 rounded-2xl bg-white p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="wf-block h-5 w-16"></div>
+                <div class="flex gap-1.5"><div class="wf-block h-4 w-10"></div><div class="wf-block h-4 w-10"></div><div class="wf-block h-4 w-10"></div></div>
+              </div>
+              <div class="wf-line w-3/4"></div>
+              <div class="wf-line-sm w-1/2"></div>
+              <div class="grid grid-cols-2 gap-2 mt-2">
+                <div class="wf-block h-16"></div><div class="wf-block h-16"></div>
+                <div class="wf-block h-16"></div><div class="wf-block h-16"></div>
+              </div>
+              <div class="wf-block h-10 mt-2"></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-ivory ring-1 ring-ink-200 reveal reveal-d2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Requirement form</p>
+            <div class="mt-3 rounded-2xl bg-white p-3 space-y-2.5">
+              <div class="wf-line w-1/3"></div>
+              <div class="wf-block h-7"></div>
+              <div class="wf-line w-1/4 mt-1"></div>
+              <div class="wf-block h-7"></div>
+              <div class="grid grid-cols-2 gap-2 mt-1">
+                <div class="wf-block h-7"></div><div class="wf-block h-7"></div>
+              </div>
+              <div class="wf-block h-16 mt-1"></div>
+              <div class="flex justify-end mt-2"><div class="wf-block h-7 w-24"></div></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-ivory ring-1 ring-ink-200 reveal reveal-d3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Compare quotes</p>
+            <div class="mt-3 rounded-2xl bg-white p-3 space-y-2">
+              <div class="wf-line w-1/3"></div>
+              <div class="space-y-1.5 mt-2">
+                <div class="flex items-center gap-2"><div class="wf-block h-7 w-7"></div><div class="wf-line w-2/3"></div><div class="wf-block h-5 w-10 ml-auto"></div></div>
+                <div class="flex items-center gap-2"><div class="wf-block h-7 w-7"></div><div class="wf-line w-2/3"></div><div class="wf-block h-5 w-10 ml-auto"></div></div>
+                <div class="flex items-center gap-2"><div class="wf-block h-7 w-7"></div><div class="wf-line w-2/3"></div><div class="wf-block h-5 w-10 ml-auto"></div></div>
+                <div class="flex items-center gap-2"><div class="wf-block h-7 w-7"></div><div class="wf-line w-2/3"></div><div class="wf-block h-5 w-10 ml-auto"></div></div>
+              </div>
+              <div class="flex justify-between mt-3"><div class="wf-block h-7 w-20"></div><div class="wf-block h-7 w-24"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 16 · DESIGN PRINCIPLES ====== -->
+    <section id="principles" class="relative overflow-hidden">
+      <div class="blob blob-brand -bottom-10 left-1/4 h-[300px] w-[300px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">16 · Design Principles</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Five rules <span class="italic font-light">we held to.</span>
+          </h2>
+        </header>
+
+        <ol class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">01</p><p class="mt-2 font-medium text-ink-900">Intent over feature</p><p class="text-ink-600 text-sm mt-1.5">Surface goals, hide product structure.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">02</p><p class="mt-2 font-medium text-ink-900">Trust at decision points</p><p class="text-ink-600 text-sm mt-1.5">Verification, reviews, history right where it matters.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d3"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">03</p><p class="mt-2 font-medium text-ink-900">Comparable by default</p><p class="text-ink-600 text-sm mt-1.5">Normalize units, terms and conditions automatically.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d4"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">04</p><p class="mt-2 font-medium text-ink-900">AI that assists, never blocks</p><p class="text-ink-600 text-sm mt-1.5">AQIQ is in-flow, dismissible, explainable.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">05</p><p class="mt-2 font-medium text-ink-900">Accessible by craft</p><p class="text-ink-600 text-sm mt-1.5">Contrast, motion-respect, keyboard parity from day one.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====== 17 · DESIGN SYSTEM ====== -->
+    <section id="design" class="relative overflow-hidden">
+      <div class="blob blob-teal top-20 right-10 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">17 · Design System</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Tokens, <span class="italic font-light">type</span>, components.
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">Built on the Arqonz brand foundation — Bricolage Grotesque for display, Ubuntu for body, and the signature teal-to-cyan gradient as the primary CTA.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <div class="lg:col-span-7 glass rounded-3xl p-7 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Color tokens</p>
+            <div class="mt-5 grid grid-cols-3 sm:grid-cols-6 gap-3">
+              <div><div class="h-16 rounded-xl bg-brand-800 ring-1 ring-ink-100"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">brand-800</p><p class="text-[10px] text-ink-400">#003D40</p></div>
+              <div><div class="h-16 rounded-xl bg-brand-500 ring-1 ring-ink-100"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">brand-500</p><p class="text-[10px] text-ink-400">#009EA6</p></div>
+              <div><div class="h-16 rounded-xl bg-brand-400 ring-1 ring-ink-100"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">brand-400</p><p class="text-[10px] text-ink-400">#0AA7B3</p></div>
+              <div><div class="h-16 rounded-xl bg-peach-100 ring-1 ring-ink-200"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">peach-100</p><p class="text-[10px] text-ink-400">#FFECE3</p></div>
+              <div><div class="h-16 rounded-xl bg-peach-300 ring-1 ring-ink-200"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">peach-300</p><p class="text-[10px] text-ink-400">#E4C7B8</p></div>
+              <div><div class="h-16 rounded-xl bg-ink-900 ring-1 ring-ink-100"></div><p class="text-[11px] font-mono mt-1.5 text-ink-700">ink-900</p><p class="text-[10px] text-ink-400">#222222</p></div>
+            </div>
+
+            <!-- Brand gradient swatch -->
+            <div class="mt-6 rounded-xl brand-fill h-16 flex items-center justify-between px-5">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-white/80">Signature gradient</p>
+              <p class="font-mono text-[11px] text-white/90">#003D40 → #009EA6</p>
+            </div>
+
+            <div class="mt-8">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Type scale</p>
+              <div class="mt-4 space-y-2 divide-y divide-ink-100">
+                <div class="flex items-baseline justify-between py-2"><span class="font-display text-5xl text-ink-900 font-semibold">Display</span><span class="font-mono text-[10px] text-ink-500">Bricolage Grotesque · 56</span></div>
+                <div class="flex items-baseline justify-between py-2"><span class="font-display text-3xl text-ink-900 font-semibold">Headline</span><span class="font-mono text-[10px] text-ink-500">Bricolage Grotesque · 32</span></div>
+                <div class="flex items-baseline justify-between py-2"><span class="font-display text-xl text-ink-900 font-medium">Title</span><span class="font-mono text-[10px] text-ink-500">Bricolage Grotesque · 20</span></div>
+                <div class="flex items-baseline justify-between py-2"><span class="text-base text-ink-900">Body — Ubuntu · 16</span><span class="font-mono text-[10px] text-ink-500">Ubuntu · 16</span></div>
+                <div class="flex items-baseline justify-between py-2"><span class="font-mono text-[11px] uppercase tracking-widest text-ink-500">CAPTION · MONO</span><span class="font-mono text-[10px] text-ink-500">Ubuntu Mono · 11</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="glass rounded-3xl p-7 reveal reveal-d2">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Buttons</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button class="brand-fill brand-fill-hover text-white px-4 py-2 rounded-full text-sm font-bold">Primary</button>
+                <button class="bg-white ring-1 ring-ink-200 px-4 py-2 rounded-full text-sm font-medium hover:bg-brand-50 hover:ring-brand-200">Secondary</button>
+                <button class="bg-brand-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-brand-700">Accent</button>
+                <button class="text-ink-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-ink-100">Ghost</button>
+              </div>
+            </div>
+            <div class="glass rounded-3xl p-7 reveal reveal-d3">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Form &amp; input</p>
+              <label class="block mt-4 text-sm">
+                <span class="text-ink-700">Material name</span>
+                <input class="mt-1.5 w-full px-3 py-2.5 rounded-xl bg-white ring-1 ring-ink-200 focus:ring-brand-500 outline-none text-sm" placeholder="e.g. TMT 12mm" />
+              </label>
+              <div class="mt-4 flex gap-2">
+                <span class="px-2 py-1 rounded-full text-[11px] font-mono bg-brand-50 text-brand-700">Verified</span>
+                <span class="px-2 py-1 rounded-full text-[11px] font-mono bg-peach-100 text-ink-700">Premium</span>
+                <span class="px-2 py-1 rounded-full text-[11px] font-mono bg-brand-100 text-brand-800">New</span>
+              </div>
+            </div>
+            <div class="glass rounded-3xl p-7 reveal reveal-d4">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">AQIQ AI chip</p>
+              <div class="mt-4 inline-flex items-center gap-2.5 rounded-full brand-fill text-white pl-2 pr-3 py-1.5">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 text-[10px] font-mono font-bold">AQ</span>
+                <span class="text-[12px]">AQIQ · Suggested action</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 18 · HIGH-FIDELITY UI SHOWCASE ====== -->
+    <section id="hifi" class="relative overflow-hidden">
+      <div class="blob blob-peach top-40 right-0 h-[360px] w-[360px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">18 · High-Fidelity Showcase</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            The finished <span class="italic font-light gradient-text">surfaces.</span>
+          </h2>
+        </header>
+
+        <div class="mt-12 reveal reveal-d2">
+          <div class="rounded-3xl bg-white ring-1 ring-ink-100 shadow-softer overflow-hidden">
+            <div class="flex items-center gap-1.5 px-4 py-3 border-b border-ink-100 bg-cream">
+              <span class="dot bg-brand-500"></span><span class="dot bg-peach-300"></span><span class="dot bg-brand-200"></span>
+              <span class="ml-3 text-[11px] font-mono text-ink-500 truncate">arqonz.io / projects / blr-04</span>
+            </div>
+            <div class="grid grid-cols-12 gap-0">
+              <aside class="col-span-3 hidden md:block border-r border-ink-100 p-5 bg-cream/50">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg brand-fill text-white font-display text-sm font-bold">a</span>
+                  <span class="font-display text-ink-900 font-semibold">arqonz</span>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500 mt-6">Workspace</p>
+                <ul class="mt-2.5 space-y-1 text-[13px]">
+                  <li class="px-2.5 py-1.5 rounded-md brand-fill text-white font-medium">Dashboard</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">Projects</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">Requirements</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">Quotations</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">Suppliers</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">Workforce</li>
+                </ul>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500 mt-6">Tools</p>
+                <ul class="mt-2.5 space-y-1 text-[13px]">
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">BOQ / BOM</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50">E-Negotiate</li>
+                  <li class="px-2.5 py-1.5 rounded-md text-ink-700 hover:bg-brand-50 flex items-center justify-between">AQIQ AI <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full brand-fill text-white font-bold">NEW</span></li>
+                </ul>
+              </aside>
+
+              <div class="col-span-12 md:col-span-9 p-6 sm:p-8">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Good morning, Rohit</p>
+                    <p class="font-display text-2xl sm:text-3xl text-ink-900 font-semibold">Project · Tower BLR-04</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="text-[12px] px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200">Filters</button>
+                    <button class="text-[12px] px-3 py-1.5 rounded-full brand-fill text-white font-medium">New requirement</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                  <div class="rounded-2xl bg-white ring-1 ring-ink-100 p-4"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Open requirements</p><p class="font-display text-2xl text-ink-900 mt-1.5 font-semibold tabular">14</p></div>
+                  <div class="rounded-2xl bg-white ring-1 ring-ink-100 p-4"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Pending quotes</p><p class="font-display text-2xl text-ink-900 mt-1.5 font-semibold tabular">32</p></div>
+                  <div class="rounded-2xl bg-white ring-1 ring-ink-100 p-4"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Orders this week</p><p class="font-display text-2xl text-ink-900 mt-1.5 font-semibold tabular">9</p></div>
+                  <div class="rounded-2xl bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100 p-4"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-700">Saved vs. budget</p><p class="font-display text-2xl text-ink-900 mt-1.5 font-semibold tabular">₹ 1.8L</p></div>
+                </div>
+
+                <div class="mt-6 rounded-2xl bg-white ring-1 ring-ink-100 overflow-hidden">
+                  <div class="px-5 py-3 border-b border-ink-100 flex items-center justify-between">
+                    <p class="text-[12px] font-mono uppercase tracking-widest text-ink-500">Live · TMT Bars 12mm · 8 tonnes</p>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">4 bids</span>
+                  </div>
+                  <ul class="divide-y divide-ink-100 text-[13px]">
+                    <li class="flex items-center justify-between px-5 py-3">
+                      <div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 font-mono text-[11px] text-brand-700 font-bold">VA</span>
+                        <div><p class="text-ink-900 font-medium">Vendor A</p><p class="text-ink-500 text-[11px]">ETA 3d · Verified</p></div></div>
+                      <div class="text-right"><p class="font-display text-ink-900 font-semibold">₹ 58,000</p><p class="text-[10px] font-mono text-brand-500">Best price</p></div>
+                    </li>
+                    <li class="flex items-center justify-between px-5 py-3">
+                      <div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-peach-100 font-mono text-[11px] text-ink-700 font-bold">VB</span>
+                        <div><p class="text-ink-900 font-medium">Vendor B</p><p class="text-ink-500 text-[11px]">ETA 2d · Verified</p></div></div>
+                      <div class="text-right"><p class="font-display text-ink-900 font-semibold">₹ 58,400</p><p class="text-[10px] font-mono text-ink-500">Fastest</p></div>
+                    </li>
+                    <li class="flex items-center justify-between px-5 py-3">
+                      <div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100 font-mono text-[11px] text-brand-800 font-bold">VC</span>
+                        <div><p class="text-ink-900 font-medium">Vendor C</p><p class="text-ink-500 text-[11px]">ETA 4d · New</p></div></div>
+                      <div class="text-right"><p class="font-display text-ink-900 font-semibold">₹ 59,100</p><p class="text-[10px] font-mono text-ink-500">—</p></div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div class="inline-flex items-center gap-2.5 rounded-full brand-fill text-white pl-2 pr-3 py-1.5">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 text-[10px] font-mono font-bold">AQ</span>
+                    <span class="text-[12px]">AQIQ · Vendor A best balances ₹ / ETA. Explain →</span>
+                  </div>
+                  <button class="text-[12px] font-medium px-3 py-1.5 rounded-full bg-white ring-1 ring-ink-200 hover:bg-brand-50 hover:ring-brand-200">E-Negotiate ↗</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5 reveal reveal-d3">
+          <div class="rounded-2xl bg-white ring-1 ring-ink-100 p-5">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Supplier profile</p>
+            <div class="mt-3 flex items-center gap-3">
+              <span class="h-10 w-10 rounded-full brand-fill"></span>
+              <div><p class="text-ink-900 font-medium text-sm">Steel Mart Pvt Ltd</p><p class="text-ink-500 text-[11px]">Verified · 4.8 ★ (212)</p></div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-[10px] text-ink-700">
+              <div class="rounded-md bg-brand-50 p-2 text-center"><p class="font-display text-lg text-ink-900 font-semibold">96%</p>On-time</div>
+              <div class="rounded-md bg-brand-50 p-2 text-center"><p class="font-display text-lg text-ink-900 font-semibold">12y</p>Track</div>
+              <div class="rounded-md bg-brand-50 p-2 text-center"><p class="font-display text-lg text-ink-900 font-semibold">42</p>Cities</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white ring-1 ring-ink-100 p-5">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">BOQ generator</p>
+            <ul class="mt-3 space-y-1.5 text-[12px] text-ink-700">
+              <li class="flex justify-between"><span>Cement OPC 53</span><span class="font-mono">120 bags</span></li>
+              <li class="flex justify-between"><span>TMT 12mm</span><span class="font-mono">8 t</span></li>
+              <li class="flex justify-between"><span>River sand</span><span class="font-mono">22 m³</span></li>
+              <li class="flex justify-between"><span>Coarse agg.</span><span class="font-mono">28 m³</span></li>
+            </ul>
+            <div class="mt-3 flex items-center justify-between text-[12px]">
+              <span class="text-ink-500">Est. total</span><span class="font-display text-lg text-ink-900 font-semibold">₹ 12.4L</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl brand-fill text-white p-5 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-60 pointer-events-none" style="background: radial-gradient(80% 60% at 100% 0%, rgba(255,236,227,0.35), transparent 60%);"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-white/70 relative">AQIQ chat · in-flow</p>
+            <div class="mt-3 space-y-2 text-[12px] relative">
+              <div class="rounded-lg bg-white/15 px-3 py-2 inline-block">Compare TMT vs Fe550 for column reinforcement?</div>
+              <div class="rounded-lg bg-white text-ink-900 px-3 py-2 inline-block">Fe550 saves 8% steel weight at 4% price premium — net cost ↓ 4.3%.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 19 · BEFORE vs AFTER ====== -->
+    <section id="beforeafter" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">19 · Before vs After</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Two pillars that <span class="italic font-light">reshaped</span> the experience.
+          </h2>
+        </header>
+
+        <!-- Pillar 1 -->
+        <article class="mt-16 reveal reveal-d2">
+          <div class="flex items-start gap-6 mb-8">
+            <span class="font-display text-6xl sm:text-7xl text-brand-100 font-semibold leading-none num-marker">01</span>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-500">Pillar 01</p>
+              <h3 class="font-display text-3xl text-ink-900 font-semibold mt-1">Simplify Discovery</h3>
+              <p class="mt-3 text-ink-600 max-w-2xl">Replace deep nav with a goal-driven, category-first surface.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <div>
+              <div class="flex items-center gap-3 mb-3"><span class="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-ink-100 text-ink-600">Before</span><span class="text-ink-400 text-xs">Deep navigation, feature-led</span></div>
+              <div class="rounded-3xl bg-ivory ring-1 ring-ink-200 shadow-softer overflow-hidden">
+                <div class="flex items-center gap-1.5 px-4 py-3 border-b border-ink-200/70 bg-ink-50">
+                  <span class="dot bg-ink-300"></span><span class="dot bg-ink-300"></span><span class="dot bg-ink-300"></span>
+                  <span class="ml-3 text-[11px] font-mono text-ink-400 truncate">arqonz.legacy / home</span>
+                </div>
+                <div class="p-5 sm:p-6">
+                  <div class="flex flex-wrap gap-1 text-[11px] text-ink-500">
+                    <span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">Home</span><span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">Services ▾</span><span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">Products ▾</span><span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">Tools ▾</span><span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">Suppliers ▾</span><span class="px-2 py-1 rounded bg-white ring-1 ring-ink-200">More ▾</span>
+                  </div>
+                  <ul class="mt-5 space-y-1.5 text-[12.5px] text-ink-700">
+                    <li class="flex items-center justify-between p-2 rounded-md bg-white ring-1 ring-ink-100"><span class="truncate">› Services / Architecture / Find Architect</span><span class="font-mono text-[10px] text-ink-400">L4</span></li>
+                    <li class="flex items-center justify-between p-2 rounded-md bg-white ring-1 ring-ink-100"><span class="truncate">› Tools / Procurement / Generate BOQ</span><span class="font-mono text-[10px] text-ink-400">L4</span></li>
+                    <li class="flex items-center justify-between p-2 rounded-md bg-white ring-1 ring-ink-100"><span class="truncate">› Products / Cement / Compare Brands</span><span class="font-mono text-[10px] text-ink-400">L4</span></li>
+                    <li class="flex items-center justify-between p-2 rounded-md bg-white ring-1 ring-ink-100"><span class="truncate">› Suppliers / Verified / Request Quote</span><span class="font-mono text-[10px] text-ink-400">L4</span></li>
+                  </ul>
+                  <p class="mt-5 text-[11px] text-ink-500 italic">Avg. <span class="font-mono not-italic text-ink-900">4–5 clicks</span> to a primary action.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-3 mb-3"><span class="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full brand-fill text-white">After</span><span class="text-ink-500 text-xs">Goal-driven, category-first home</span></div>
+              <div class="rounded-3xl bg-gradient-to-br from-cream to-ivory ring-1 ring-ink-200 shadow-softer overflow-hidden">
+                <div class="flex items-center gap-1.5 px-4 py-3 border-b border-ink-200/70 bg-white/50">
+                  <span class="dot bg-brand-500"></span><span class="dot bg-peach-300"></span><span class="dot bg-brand-200"></span>
+                  <span class="ml-3 text-[11px] font-mono text-ink-500 truncate">arqonz.io / home</span>
+                </div>
+                <div class="p-5 sm:p-6">
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">What do you want to do today?</p>
+                  <p class="font-display text-xl sm:text-2xl text-ink-900 font-semibold mt-1 leading-tight">Choose by goal, not by feature.</p>
+                  <div class="mt-5 grid grid-cols-2 gap-2.5">
+                    <div class="rounded-xl p-3.5 bg-white ring-1 ring-ink-100"><p class="text-[13px] font-medium text-ink-900">Find Products</p><p class="text-[11px] text-ink-500">Verified catalogs</p></div>
+                    <div class="rounded-xl p-3.5 bg-white ring-1 ring-ink-100"><p class="text-[13px] font-medium text-ink-900">Hire Professionals</p><p class="text-[11px] text-ink-500">Trusted experts</p></div>
+                    <div class="rounded-xl p-3.5 bg-white ring-1 ring-ink-100"><p class="text-[13px] font-medium text-ink-900">Get Quotations</p><p class="text-[11px] text-ink-500">Side-by-side</p></div>
+                    <div class="rounded-xl p-3.5 bg-white ring-1 ring-ink-100"><p class="text-[13px] font-medium text-ink-900">Manage Projects</p><p class="text-[11px] text-ink-500">One workspace</p></div>
+                  </div>
+                  <p class="mt-5 text-[11px] text-ink-500 italic">Primary actions in <span class="font-mono not-italic text-ink-900">1–2 clicks</span>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="mt-20 reveal reveal-d3">
+          <div class="flex items-start gap-6 mb-8">
+            <span class="font-display text-6xl sm:text-7xl text-brand-100 font-semibold leading-none num-marker">02</span>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-500">Pillar 02</p>
+              <h3 class="font-display text-3xl text-ink-900 font-semibold mt-1">Reduce Procurement Complexity</h3>
+              <p class="mt-3 text-ink-600 max-w-2xl">From scattered manual outreach to a structured, transparent procurement flow.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <div>
+              <div class="flex items-center gap-3 mb-3"><span class="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-ink-100 text-ink-600">Before</span><span class="text-ink-400 text-xs">Scattered channels &amp; spreadsheets</span></div>
+              <div class="rounded-3xl bg-ivory ring-1 ring-ink-200 shadow-softer overflow-hidden">
+                <div class="flex items-center gap-1.5 px-4 py-3 border-b border-ink-200/70 bg-ink-50">
+                  <span class="dot bg-ink-300"></span><span class="dot bg-ink-300"></span><span class="dot bg-ink-300"></span>
+                  <span class="ml-3 text-[11px] font-mono text-ink-400 truncate">procurement / manual</span>
+                </div>
+                <div class="p-5 sm:p-6 space-y-3">
+                  <div class="grid grid-cols-3 gap-2 text-[11px]">
+                    <div class="rounded-lg bg-white ring-1 ring-ink-100 p-3"><p class="text-ink-900 font-medium">📞 Calls</p><p class="text-ink-500 text-[10px]">Unlogged</p></div>
+                    <div class="rounded-lg bg-white ring-1 ring-ink-100 p-3"><p class="text-ink-900 font-medium">💬 WhatsApp</p><p class="text-ink-500 text-[10px]">9 groups</p></div>
+                    <div class="rounded-lg bg-white ring-1 ring-ink-100 p-3"><p class="text-ink-900 font-medium">✉️ Email</p><p class="text-ink-500 text-[10px]">Mixed PDFs</p></div>
+                  </div>
+                  <div class="rounded-lg bg-white ring-1 ring-ink-100 overflow-hidden">
+                    <div class="px-3 py-2 border-b border-ink-100 text-[11px] font-mono text-ink-500">quotes_v7.xlsx</div>
+                    <table class="w-full text-[11px]">
+                      <thead class="bg-ink-50/70 text-ink-500"><tr><th class="text-left px-3 py-1.5 font-mono font-normal">Vendor</th><th class="text-left px-3 py-1.5 font-mono font-normal">Item</th><th class="text-left px-3 py-1.5 font-mono font-normal">Price</th><th class="text-left px-3 py-1.5 font-mono font-normal">ETA</th></tr></thead>
+                      <tbody class="text-ink-700"><tr class="border-t border-ink-100"><td class="px-3 py-1.5">A</td><td class="px-3 py-1.5">TMT 12mm</td><td class="px-3 py-1.5">₹ 58/kg</td><td class="px-3 py-1.5">?</td></tr><tr class="border-t border-ink-100"><td class="px-3 py-1.5">B</td><td class="px-3 py-1.5">TMT — 12</td><td class="px-3 py-1.5">5800/Qtl</td><td class="px-3 py-1.5">3d</td></tr></tbody>
+                    </table>
+                  </div>
+                  <p class="text-[11px] text-ink-500 italic">Quotes arrive in <span class="font-mono not-italic text-ink-900">3 formats</span>, <span class="font-mono not-italic text-ink-900">2–3 days</span> apart.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-3 mb-3"><span class="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full brand-fill text-white">After</span><span class="text-ink-500 text-xs">Unified requirement → quotation flow</span></div>
+              <div class="rounded-3xl bg-gradient-to-br from-cream to-ivory ring-1 ring-ink-200 shadow-softer overflow-hidden">
+                <div class="flex items-center gap-1.5 px-4 py-3 border-b border-ink-200/70 bg-white/50">
+                  <span class="dot bg-brand-500"></span><span class="dot bg-peach-300"></span><span class="dot bg-brand-200"></span>
+                  <span class="ml-3 text-[11px] font-mono text-ink-500 truncate">arqonz.io / procure / req-2451</span>
+                </div>
+                <div class="p-5 sm:p-6 space-y-4">
+                  <div class="rounded-xl bg-white ring-1 ring-ink-100 p-4">
+                    <div class="flex items-center justify-between"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">REQ-2451</p><span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Live · 4 bids</span></div>
+                    <p class="mt-2 text-ink-900 font-medium text-sm">TMT Bars · 12mm · 8 tonnes</p>
+                  </div>
+                  <div class="rounded-xl bg-white ring-1 ring-ink-100 overflow-hidden">
+                    <div class="px-4 py-2.5 border-b border-ink-100 text-[11px] font-mono uppercase tracking-widest text-ink-500">Quotations · normalized · ₹/t</div>
+                    <ul class="divide-y divide-ink-100 text-[12px]">
+                      <li class="flex items-center justify-between px-4 py-2.5"><div><p class="text-ink-900 font-medium">Vendor A · ETA 3d</p></div><p class="font-display text-ink-900 font-semibold">₹ 58,000</p></li>
+                      <li class="flex items-center justify-between px-4 py-2.5"><div><p class="text-ink-900 font-medium">Vendor B · ETA 2d</p></div><p class="font-display text-ink-900 font-semibold">₹ 58,400</p></li>
+                      <li class="flex items-center justify-between px-4 py-2.5"><div><p class="text-ink-900 font-medium">Vendor C · ETA 4d</p></div><p class="font-display text-ink-900 font-semibold">₹ 59,100</p></li>
+                    </ul>
+                  </div>
+                  <p class="text-[11px] text-ink-500 italic">Comparable quotes in <span class="font-mono not-italic text-ink-900">hours</span>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== 20 · INTERACTIVE PROTOTYPE ====== -->
+    <section id="prototype" class="relative overflow-hidden">
+      <div class="blob blob-teal bottom-10 right-10 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">20 · Interactive Prototype</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Validated in <span class="italic font-light">motion.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">A clickable Figma prototype walked through 8 task-based scenarios across desktop and tablet viewports.</p>
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 reveal reveal-d2">
+          <div class="lg:col-span-8 rounded-3xl bg-white ring-1 ring-ink-100 shadow-softer overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-ink-100 bg-cream">
+              <div class="flex items-center gap-2"><span class="dot bg-brand-500"></span><span class="dot bg-peach-300"></span><span class="dot bg-brand-200"></span><span class="ml-2 text-[11px] font-mono text-ink-500">prototype · scenario 03 of 08</span></div>
+              <div class="flex items-center gap-2"><button class="text-[11px] font-mono px-2.5 py-1 rounded bg-white ring-1 ring-ink-200">‹ Prev</button><button class="text-[11px] font-mono px-2.5 py-1 rounded brand-fill text-white">Next ›</button></div>
+            </div>
+            <div class="aspect-[16/10] bg-gradient-to-br from-cream to-ivory relative">
+              <div class="absolute inset-6 rounded-2xl bg-white ring-1 ring-ink-100 p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div><p class="font-display text-xl text-ink-900 font-semibold">Compare Quotations</p><p class="text-[11px] text-ink-500">Requirement · REQ-2451</p></div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Live</span>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-2 text-[12px]">
+                  <div class="rounded-lg ring-1 ring-brand-200 p-3 bg-gradient-to-br from-brand-50 to-peach-100/40">
+                    <p class="text-ink-500 text-[10px]">Vendor A</p><p class="font-display text-ink-900 font-semibold text-lg">₹ 58,000</p><p class="text-brand-500 text-[10px] font-mono">Best price</p>
+                  </div>
+                  <div class="rounded-lg ring-1 ring-ink-100 p-3">
+                    <p class="text-ink-500 text-[10px]">Vendor B</p><p class="font-display text-ink-900 font-semibold text-lg">₹ 58,400</p><p class="text-ink-400 text-[10px] font-mono">Fastest</p>
+                  </div>
+                  <div class="rounded-lg ring-1 ring-ink-100 p-3">
+                    <p class="text-ink-500 text-[10px]">Vendor C</p><p class="font-display text-ink-900 font-semibold text-lg">₹ 59,100</p><p class="text-ink-400 text-[10px] font-mono">New</p>
+                  </div>
+                </div>
+                <div class="absolute" style="left:14%; top:48%;">
+                  <span class="relative flex h-5 w-5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-60"></span><span class="relative inline-flex rounded-full h-5 w-5 bg-brand-500 ring-2 ring-white"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-3">
+            <div class="glass rounded-3xl p-6">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Scenarios tested</p>
+              <ul class="mt-3 space-y-2 text-[13px] text-ink-800">
+                <li class="flex items-center gap-2"><span class="dot bg-brand-500"></span>Find &amp; spec a material</li>
+                <li class="flex items-center gap-2"><span class="dot bg-brand-500"></span>Submit a requirement</li>
+                <li class="flex items-center gap-2"><span class="dot bg-brand-500"></span>Compare 3 quotes</li>
+                <li class="flex items-center gap-2"><span class="dot bg-brand-500"></span>Trigger e-negotiation</li>
+                <li class="flex items-center gap-2"><span class="dot bg-peach-300"></span>Hire a contractor</li>
+                <li class="flex items-center gap-2"><span class="dot bg-peach-300"></span>Generate BOQ</li>
+                <li class="flex items-center gap-2"><span class="dot bg-peach-300"></span>Trigger AQIQ assist</li>
+                <li class="flex items-center gap-2"><span class="dot bg-brand-200"></span>Track an order</li>
+              </ul>
+            </div>
+            <div class="rounded-3xl p-6 brand-fill text-white">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-white/70">Devices</p>
+              <p class="mt-3 text-[14px] text-white/90">Desktop (1440) · Tablet (1024) · Constrained (768)</p>
+              <p class="mt-4 font-mono text-[10px] uppercase tracking-widest text-white/70">Format</p>
+              <p class="mt-2 text-[14px] text-white/90">Moderated · Think-aloud · 45 mins each</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 21 · USABILITY TESTING ====== -->
+    <section id="testing" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">21 · Usability Testing</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            What testing <span class="italic font-light">taught us.</span>
+          </h2>
+          <p class="mt-6 text-ink-600 text-lg leading-relaxed">9 participants across roles, 2 rounds, 18 task observations.</p>
+        </header>
+
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 reveal reveal-d2">
+          <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Task success</p><p class="font-display text-3xl text-ink-900 font-semibold mt-2 tabular">92%</p></div>
+          <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">SUS score</p><p class="font-display text-3xl text-ink-900 font-semibold mt-2 tabular">82</p></div>
+          <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Avg. time on compare</p><p class="font-display text-3xl text-ink-900 font-semibold mt-2 tabular">1:24</p></div>
+          <div class="rounded-2xl p-5 bg-white ring-1 ring-ink-100"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Misclicks</p><p class="font-display text-3xl text-ink-900 font-semibold mt-2 tabular">−47%</p></div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl p-6 bg-white ring-1 ring-ink-100 reveal">
+            <div class="flex items-center justify-between"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Issue 01</p><span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-peach-200 text-brand-800">High</span></div>
+            <p class="mt-3 font-display text-lg text-ink-900 font-semibold">"Live" badge wasn't read as state.</p>
+            <p class="text-ink-600 text-sm mt-2">Users thought it referred to a video. Renamed to "Receiving bids".</p>
+            <div class="mt-4 text-[12px] font-mono text-brand-500">→ Fix: Iteration 2</div>
+          </div>
+          <div class="rounded-3xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2">
+            <div class="flex items-center justify-between"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Issue 02</p><span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-peach-100 text-ink-700">Medium</span></div>
+            <p class="mt-3 font-display text-lg text-ink-900 font-semibold">AQIQ suggestions felt "too quiet".</p>
+            <p class="text-ink-600 text-sm mt-2">Increased contrast, added "Explain →" affordance.</p>
+            <div class="mt-4 text-[12px] font-mono text-brand-500">→ Fix: Iteration 1</div>
+          </div>
+          <div class="rounded-3xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d3">
+            <div class="flex items-center justify-between"><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Issue 03</p><span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Low</span></div>
+            <p class="mt-3 font-display text-lg text-ink-900 font-semibold">Filters hidden behind a single button.</p>
+            <p class="text-ink-600 text-sm mt-2">Promoted 2 most-used filters inline.</p>
+            <div class="mt-4 text-[12px] font-mono text-brand-500">→ Fix: Iteration 2</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 22 · RESULTS & IMPACT ====== -->
+    <section id="impact" class="relative overflow-hidden">
+      <div class="blob blob-peach top-10 left-1/4 h-[360px] w-[360px]"></div>
+      <div class="blob blob-teal  bottom-0 right-0 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">22 · Results &amp; Impact</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            From feature-rich to <span class="italic font-light gradient-text">decision-rich.</span>
+          </h2>
+        </header>
+
+        <ul class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5" role="list">
+          <li class="rounded-[28px] p-8 bg-gradient-to-br from-peach-100 to-peach-300/60 ring-1 ring-ink-100 reveal">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Discovery</p>
+            <p class="mt-6 font-display font-semibold display-tight text-7xl sm:text-8xl text-ink-900 leading-none tabular">45<span class="text-brand-500">%</span></p>
+            <p class="mt-4 text-ink-800 font-medium">Faster Service Discovery</p>
+            <p class="mt-1.5 text-ink-600 text-sm">Users found relevant products with fewer steps.</p>
+          </li>
+          <li class="rounded-[28px] p-8 bg-gradient-to-br from-brand-50 to-brand-100 ring-1 ring-ink-100 reveal reveal-d2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Procurement</p>
+            <p class="mt-6 font-display font-semibold display-tight text-7xl sm:text-8xl text-ink-900 leading-none tabular">38<span class="text-brand-500">%</span></p>
+            <p class="mt-4 text-ink-800 font-medium">Less Procurement Friction</p>
+            <p class="mt-1.5 text-ink-600 text-sm">Streamlined requirement &amp; quotation workflows.</p>
+          </li>
+          <li class="rounded-[28px] p-8 bg-gradient-to-br from-peach-100 to-brand-50 ring-1 ring-ink-100 reveal reveal-d3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-600">Engagement</p>
+            <p class="mt-6 font-display font-semibold display-tight text-7xl sm:text-8xl text-ink-900 leading-none tabular">60<span class="text-brand-500">%</span></p>
+            <p class="mt-4 text-ink-800 font-medium">More Feature Visibility</p>
+            <p class="mt-1.5 text-ink-600 text-sm">Users engaged with more platform capabilities.</p>
+          </li>
+        </ul>
+        <p class="mt-6 text-ink-500 text-xs italic max-w-3xl">Portfolio metrics based on project goals and UX evaluation; to be validated against live analytics post-launch.</p>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 glass rounded-3xl p-8 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-500">Accessibility</p>
+            <h3 class="font-display text-2xl text-ink-900 font-semibold mt-3">Built with WCAG in mind.</h3>
+            <ul class="mt-6 space-y-3 text-ink-700 text-[15px]">
+              <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span> WCAG AA contrast</li>
+              <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span> Responsive mobile-first layouts</li>
+              <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span> Keyboard-accessible navigation</li>
+              <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span> Clear typography hierarchy</li>
+              <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span> Reduced-motion respected</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-7 rounded-3xl p-8 brand-fill text-white relative overflow-hidden reveal reveal-d2">
+            <div class="absolute inset-0 opacity-60 pointer-events-none" style="background: radial-gradient(80% 60% at 100% 100%, rgba(255,236,227,0.4) 0%, transparent 60%), radial-gradient(80% 60% at 0% 0%, rgba(10,167,179,0.45) 0%, transparent 60%);"></div>
+            <div class="relative">
+              <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">Business outcomes</p>
+              <ol class="mt-6 space-y-5">
+                <li class="flex gap-4"><span class="font-display text-2xl text-white/45 font-semibold num-marker">01</span><p class="text-white/90 text-[15px]">Shortened sales cycle for premium supplier subscriptions.</p></li>
+                <li class="flex gap-4"><span class="font-display text-2xl text-white/45 font-semibold num-marker">02</span><p class="text-white/90 text-[15px]">Higher quote conversion thanks to normalized comparisons.</p></li>
+                <li class="flex gap-4"><span class="font-display text-2xl text-white/45 font-semibold num-marker">03</span><p class="text-white/90 text-[15px]">Stronger top-of-funnel via goal-driven home surface.</p></li>
+                <li class="flex gap-4"><span class="font-display text-2xl text-white/45 font-semibold num-marker">04</span><p class="text-white/90 text-[15px]">Foundation laid for AQIQ as a monetizable AI layer.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 23 · KEY LEARNINGS ====== -->
+    <section id="learnings" class="relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">23 · Key Learnings</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            Five things I'm <span class="italic font-light">taking with me.</span>
+          </h2>
+        </header>
+
+        <ol class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">01</p><p class="mt-2 font-medium text-ink-900">Intent-driven IA</p><p class="text-ink-600 text-sm mt-1.5">Complex ecosystems need it more than catalogs do.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d2"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">02</p><p class="mt-2 font-medium text-ink-900">Trust = speed</p><p class="text-ink-600 text-sm mt-1.5">Construction users buy when they trust quickly.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d3"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">03</p><p class="mt-2 font-medium text-ink-900">Goals, not features</p><p class="text-ink-600 text-sm mt-1.5">Surface what they want; hide how it's built.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal reveal-d4"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">04</p><p class="mt-2 font-medium text-ink-900">AI works in-flow</p><p class="text-ink-600 text-sm mt-1.5">Tied to tasks, not parked in a sidebar.</p></li>
+          <li class="rounded-2xl p-6 bg-white ring-1 ring-ink-100 reveal"><p class="font-display text-3xl text-brand-100 font-semibold num-marker">05</p><p class="mt-2 font-medium text-ink-900">IA &gt; features</p><p class="text-ink-600 text-sm mt-1.5">Clear hierarchy beats adding more capabilities.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====== 24 · FUTURE OPPORTUNITIES ====== -->
+    <section id="future" class="relative overflow-hidden">
+      <div class="blob blob-peach -top-10 left-1/3 h-[320px] w-[320px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 sm:py-28">
+        <header class="max-w-3xl reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-500">24 · Future Opportunities</p>
+          <h2 class="font-display display-tight font-semibold mt-4 text-4xl sm:text-5xl lg:text-6xl text-ink-900">
+            What we'd <span class="italic font-light">ship next.</span>
+          </h2>
+        </header>
+
+        <div class="mt-14 reveal reveal-d2">
+          <div class="relative">
+            <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px bg-ink-200"></div>
+
+            <div class="space-y-10">
+              <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                <div class="hidden sm:block"></div>
+                <div class="pl-12 sm:pl-12 relative">
+                  <span class="absolute left-2.5 sm:-left-2 top-1.5 h-4 w-4 rounded-full bg-brand-500 ring-4 ring-cream"></span>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Q1 · Next</p>
+                  <p class="font-display text-xl text-ink-900 font-semibold mt-1">AQIQ explainability v2</p>
+                  <p class="text-ink-600 text-sm mt-1.5">"Why this vendor?" reasoning surfaces inline with the AI suggestion chip.</p>
+                </div>
+              </div>
+              <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                <div class="pl-12 sm:pr-12 sm:pl-0 sm:text-right relative">
+                  <span class="absolute left-2.5 sm:left-auto sm:-right-2 top-1.5 h-4 w-4 rounded-full bg-brand-800 ring-4 ring-cream"></span>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Q2</p>
+                  <p class="font-display text-xl text-ink-900 font-semibold mt-1">Site mobile app</p>
+                  <p class="text-ink-600 text-sm mt-1.5">Foreman-first mobile flow for on-site receipt, photo proof, and reorder.</p>
+                </div>
+                <div class="hidden sm:block"></div>
+              </div>
+              <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                <div class="hidden sm:block"></div>
+                <div class="pl-12 sm:pl-12 relative">
+                  <span class="absolute left-2.5 sm:-left-2 top-1.5 h-4 w-4 rounded-full bg-peach-300 ring-4 ring-cream"></span>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Q3</p>
+                  <p class="font-display text-xl text-ink-900 font-semibold mt-1">Marketplace credit &amp; escrow</p>
+                  <p class="text-ink-600 text-sm mt-1.5">Trust-on-rails — buyer protection, supplier credit, escrowed milestones.</p>
+                </div>
+              </div>
+              <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                <div class="pl-12 sm:pr-12 sm:pl-0 sm:text-right relative">
+                  <span class="absolute left-2.5 sm:left-auto sm:-right-2 top-1.5 h-4 w-4 rounded-full bg-brand-400 ring-4 ring-cream"></span>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Q4 · Vision</p>
+                  <p class="font-display text-xl text-ink-900 font-semibold mt-1">Open ecosystem APIs</p>
+                  <p class="text-ink-600 text-sm mt-1.5">ERPs, ledgers, IS-code databases — Arqonz as the connective tissue.</p>
+                </div>
+                <div class="hidden sm:block"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 25 · FOOTER ====== -->
+    <footer class="relative overflow-hidden">
+      <div class="blob blob-peach -top-10 right-1/3 h-[320px] w-[320px]"></div>
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-12">
+        <div class="hairline mb-12"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+          <div class="md:col-span-7 reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-500">Thanks for reading</p>
+            <p class="mt-4 font-display display-tight font-semibold text-4xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+              Designing the <span class="italic font-light gradient-text">connective tissue</span> of how India builds.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="mailto:hello@example.com" class="inline-flex items-center gap-2 brand-fill brand-fill-hover text-white px-5 py-3 rounded-full text-sm font-bold transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4zM4 6l8 7 8-7"/></svg>
+                Get in touch
+              </a>
+              <a href="#" class="inline-flex items-center gap-2 bg-white ring-1 ring-ink-200 px-5 py-3 rounded-full text-sm font-medium hover:bg-brand-50 hover:ring-brand-200 transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                View prototype
+              </a>
+              <a href="#top" class="inline-flex items-center gap-2 bg-white ring-1 ring-ink-200 px-5 py-3 rounded-full text-sm font-medium hover:bg-brand-50 hover:ring-brand-200 transition">
+                Back to top
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 grid grid-cols-2 gap-x-6 gap-y-4 text-sm reveal reveal-d2">
+            <div><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Project</p><p class="mt-1.5 text-ink-900">Arqonz Ecosystem</p></div>
+            <div><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Year</p><p class="mt-1.5 text-ink-900">2025</p></div>
+            <div><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Role</p><p class="mt-1.5 text-ink-900">UI / UX Designer</p></div>
+            <div><p class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Platform</p><p class="mt-1.5 text-ink-900">Responsive Web</p></div>
+          </div>
+        </div>
+
+        <div class="hairline mt-12 mb-6"></div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-500">
+          <p>© <span id="year">2025</span> Arqonz Case Study · Crafted with care.</p>
+          <nav aria-label="Footer links" class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="#summary"  class="hover:text-brand-800">Summary</a>
+            <a href="#research" class="hover:text-brand-800">Research</a>
+            <a href="#ia"       class="hover:text-brand-800">IA</a>
+            <a href="#design"   class="hover:text-brand-800">Design</a>
+            <a href="#testing"  class="hover:text-brand-800">Testing</a>
+            <a href="#impact"   class="hover:text-brand-800">Impact</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const progressEl = document.getElementById('progress');
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop || document.body.scrollTop;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (scrolled / max) * 100 : 0;
+      progressEl.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
+    }
+
+    const sectionIds = ['hero','summary','problem','goals','role','research','competitive','personas','empathy','journey','hmw','ia','flows','ideation','wireframes','principles','design','hifi','beforeafter','prototype','testing','impact','learnings','future'];
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    if (tocLinks.length) {
+      const setActive = (id) => {
+        tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      };
+      const secObserver = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+      }, { threshold: 0, rootMargin: '-45% 0px -50% 0px' });
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) secObserver.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>
